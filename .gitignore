@@ -2,3 +2,4 @@
 worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars
+CR_TYPES_RADIO_B.md
