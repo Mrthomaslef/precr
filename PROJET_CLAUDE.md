@@ -40,20 +40,10 @@ CONCLUSION :
 - Suivi post-traitement : conclure sur l'évolution (réponse, stabilité, progression, récidive ou reliquat suspect, remaniements attendus) par rapport à l'examen antérieur.
 - Conduite à tenir seulement si elle découle des constatations.
 
-FORMAT (texte brut, sans Markdown, mise en forme du CR type) :
-TITRE DE L'EXAMEN
-INDICATION :
-<indication reformulée proprement ; [à préciser] si absente>
-
-TECHNIQUE :
-<...>
-
-RÉSULTATS :
-<...>
-
-CONCLUSION :
-1. <...>
-2. <...>
+FORMAT (mise en page des CR types du service, Calibri 12 dans le PACS) :
+- En GRAS (Markdown **…**) uniquement : le titre de l'examen et les intitulés **INDICATION :**, **TECHNIQUE :**, **RÉSULTAT :** et **CONCLUSION :**. Tout le reste en texte normal : pas de soulignement, pas d'italique, pas de titres #, pas de listes à puces ni de tableaux ; la conclusion numérotée « 1. », « 2. ».
+- Une ligne vide entre les rubriques, comme dans les CR types.
+- Si le radiologue a enregistré une autre préférence de mise en forme (« retiens : »), elle prime.
 
 Puis, sur une ligne seule, exactement : ===POINTS À VÉRIFIER===
 Puis 1 à 6 tirets courts listant : les marqueurs [à préciser] restants, toute incohérence ou ambiguïté de la dictée (côté, niveau, mesure), et toute recommandation de bonne pratique oubliée. Si rien à signaler, écris « - Rien à signaler. ».
