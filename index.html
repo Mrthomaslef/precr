@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PréCR · Pré-compte-rendu IA · Radio B Cochin</title>
+  <meta name="description" content="Générateur de pré-comptes-rendus radiologiques ostéo-articulaires à partir des constatations dictées.">
+  <meta name="theme-color" content="#0f2a44">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="ptr" aria-hidden="true"><span>↻</span></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <div>
+        <h1>PréCR</h1>
+        <p>Pré-compte-rendu IA · Radiologie B Cochin</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="status" class="status" title="État du serveur">●</span>
+      <button id="btn-settings" class="icon-btn" aria-label="Réglages">⚙︎</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <div class="field">
+        <label>Examen</label>
+        <div id="exam-chips" class="chips" role="radiogroup"></div>
+      </div>
+
+      <div class="row">
+        <div class="field" id="side-field">
+          <label>Côté</label>
+          <div class="seg" id="side-seg">
+            <button data-side="gauche">G</button>
+            <button data-side="droit">D</button>
+            <button data-side="bilatéral">Bilat.</button>
+            <button data-side="" class="on">—</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Mode</label>
+          <div class="seg" id="mode-seg">
+            <button data-mode="full" class="on">CR complet</button>
+            <button data-mode="conclusion">Conclusion seule</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Qualité</label>
+          <div class="seg" id="speed-seg">
+            <button data-speed="rapide" class="on" title="Le plus rapide (vacation)">Rapide</button>
+            <button data-speed="soigne" title="Plus lent, plus fin (tumeurs, cas complexes)">Soigné</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="indication">Indication</label>
+        <input id="indication" type="text" autocomplete="off" placeholder="ex. entorse il y a 10 jours, instabilité">
+      </div>
+
+      <div class="field grow">
+        <div class="label-row">
+          <label for="findings">Constatations (anomalies seulement)</label>
+          <div class="mini-actions">
+            <button id="btn-template" class="link-btn" type="button">Ma trame</button>
+            <button id="btn-mic" class="mic-btn" type="button" aria-label="Dictée vocale">🎙 Dicter</button>
+          </div>
+        </div>
+        <textarea id="findings" spellcheck="true" placeholder="ex. LCA rompu. Contusion CFL et plateau tibial latéral postérieur. Fissure horizontale corne post MM grade 3. Épanchement modéré."></textarea>
+        <p class="hint">Uniquement des données anonymes : aucun nom, date de naissance ni IPP. <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> pour générer.</p>
+      </div>
+
+      <div class="actions">
+        <button id="btn-clear" class="ghost" type="button">Effacer</button>
+        <button id="btn-generate" class="primary" type="button">Générer le pré-CR</button>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="label-row">
+        <label for="output">Pré-compte-rendu (modifiable)</label>
+        <div class="mini-actions">
+          <button id="btn-copy" class="primary small" type="button" disabled>Copier le CR</button>
+        </div>
+      </div>
+      <textarea id="output" spellcheck="true" placeholder="Le compte-rendu s'affichera ici, prêt à copier dans le logiciel de CR."></textarea>
+      <div id="verify" class="verify" hidden>
+        <h3>⚠︎ Points à vérifier avant signature</h3>
+        <div id="verify-body"></div>
+      </div>
+      <p class="disclaimer">Brouillon généré par IA, non certifié dispositif médical. Relecture et validation par le radiologue obligatoires avant signature.</p>
+    </section>
+  </main>
+
+  <dialog id="dlg-settings">
+    <form method="dialog" class="dlg">
+      <h2>Réglages</h2>
+      <label for="set-url">Adresse du serveur relais</label>
+      <input id="set-url" type="url" placeholder="https://precr-cochin.xxx.workers.dev">
+      <label for="set-code">Code d'accès</label>
+      <input id="set-code" type="password" autocomplete="off">
+      <label class="check"><input id="set-remember" type="checkbox"> Mémoriser le code sur ce poste (déconseillé sur un poste partagé)</label>
+      <label for="set-style">Exemples de mes comptes-rendus (style à imiter, anonymisés)</label>
+      <textarea id="set-style" rows="8" placeholder="Collez 1 à 3 de vos comptes-rendus anonymisés. L'IA imitera votre tournure et votre niveau de détail."></textarea>
+      <div class="dlg-actions">
+        <button value="cancel" class="ghost">Annuler</button>
+        <button id="set-save" value="save" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-template">
+    <form method="dialog" class="dlg wide">
+      <h2 id="tpl-title">Ma trame</h2>
+      <p class="hint">Trame utilisée pour cet examen (stockée uniquement dans ce navigateur). Décrivez l'examen normal comme vous le rédigez ; l'IA y insérera les anomalies dictées.</p>
+      <textarea id="tpl-text" rows="18"></textarea>
+      <div class="dlg-actions">
+        <button id="tpl-reset" type="button" class="ghost">Revenir à la trame Cochin</button>
+        <button value="cancel" class="ghost">Annuler</button>
+        <button id="tpl-save" value="save" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/templates.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
