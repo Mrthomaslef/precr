@@ -32,8 +32,7 @@ Pré-compte-rendu radiologique par IA pour la Radiologie B (Cochin) : vous dicte
 
 ## Historique
 
-- 26/11/2026 : création du projet claude.ai, consignes, check-lists tumorales, apprentissage du style, révision hebdo.
-- 27/11/2026 : mise en page en gras (PACS Carestream).
+- 26/11/2026 : création du projet claude.ai, consignes, check-lists tumorales, apprentissage du style, révision hebdo, mise en page en gras (PACS Carestream).
 - 28/11/2026 : 114 CR types personnels depuis le Drive (projet T3 « CR types ») ; corrections enregistrées automatiquement ; négatifs pertinents repris des CR types ; retrait du rappel de fil long.
 
 ## Idées en attente
