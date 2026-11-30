@@ -24,6 +24,8 @@ Pré-compte-rendu radiologique par IA pour la Radiologie B (Cochin) : vous dicte
 7. Points à vérifier en fin de CR (dont « Négatifs ajoutés : … »).
 8. Apprentissage : toute correction qui vaut pour la suite est enregistrée dans la mémoire du projet (« Retenu : … ») ; « version finale : » et « retiens : » aussi.
 9. Fil long : rien à faire, Claude repart seul à neuf en gardant la mémoire.
+10. « relis : » + votre CR : relecture avant signature (côté, cohérence résultat/conclusion, mesures, question clinique, fautes), sans réécrire.
+11. Comparaison dictée (« comparé au … ») : ligne « Comparaison : », évolution de chaque anomalie, conclusion qui commence par l'évolution globale.
 
 ## Améliorations automatiques
 
@@ -34,8 +36,11 @@ Pré-compte-rendu radiologique par IA pour la Radiologie B (Cochin) : vous dicte
 
 - 26/11/2026 : création du projet claude.ai, consignes, check-lists tumorales, apprentissage du style, révision hebdo, mise en page en gras (PACS Carestream).
 - 28/11/2026 : 114 CR types personnels depuis le Drive (projet T3 « CR types ») ; corrections enregistrées automatiquement ; négatifs pertinents repris des CR types ; retrait du rappel de fil long.
+- 30/11/2026 (veille hebdo) : mode « relis : » et comparaison pour tous les examens ; consigne de veille mise à jour. Non retenu : dictée iPhone (à essayer librement).
 
 ## Idées en attente
+
+- Trames d'arthro-IRM et de radiographies à déposer sur le Drive (« 01 - Cochin (en cours)/CR type »).
 
 - Tester le copier-coller vers Carestream (sélection à la souris) ; si le gras saute, bouton de copie en texte enrichi.
 - Brancher la web-app si une clé API devient disponible.
