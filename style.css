@@ -21,7 +21,7 @@
   }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; overflow-x: hidden; overscroll-behavior-y: contain; }
+html, body { margin: 0; overflow-x: hidden; }
 body { background: var(--bg); color: var(--ink); min-height: 100vh; }
 button, input, textarea { font: inherit; color: inherit; touch-action: manipulation; }
 button { cursor: pointer; }
@@ -121,3 +121,9 @@ dialog::backdrop { background: rgba(8, 18, 30, .45); }
 }
 #ptr.spin span { display: inline-block; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Tactile uniquement : anti-rebond (trackpad Mac libre) et CR en 16px pour éviter le zoom auto iOS au toucher */
+@media (hover: none) and (pointer: coarse) {
+  html, body { overscroll-behavior-y: contain; }
+  #output { font-size: 16px; }
+}

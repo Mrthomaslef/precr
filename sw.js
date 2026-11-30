@@ -1,6 +1,6 @@
 /* PréCR — service worker : app utilisable hors-ligne (l'IA nécessite le réseau). */
-const VERSION = "precr-v1";
-const SHELL = ["./", "index.html", "style.css?v=1", "app.js?v=1", "data/templates.js?v=1", "manifest.json", "assets/logo.svg", "assets/icon-192.png", "assets/icon-512.png"];
+const VERSION = "precr-v2";
+const SHELL = ["./", "index.html", "style.css?v=2", "app.js?v=1", "data/templates.js?v=1", "manifest.json", "assets/logo.svg", "assets/icon-192.png", "assets/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
